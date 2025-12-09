@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Table Next/Clear</title>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    </head>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; max-width: 800px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .highlight { color: red; }
+    button { margin-right: 8px; padding: 6px 10px; }
+    </style>
+    <body>
+        <h3>Staff</h3>
+        <table id ="staff">
+            <thead>
+                <tr><th>First Name</th><th>Last Name</th><th>Email</th><th>Phone</th><th>Office</th></tr>
+            </thead>
+        <tbody>
+            <tr><td>John</td><td>Smith</td><td>jsmith@sar.com</td><td>+30 210 1234567</td><td>PN 514</td></tr>
+            <tr><td>Maria</td><td>Carras</td><td>mcarras@jsu.edu</td><td>+30 210 7654321</td><td>PM 413</td></tr>
+            <tr><td>Helen</td><td>Antypas</td><td>ntypas@bdg.com</td><td>+30 2310 654321</td><td>PK 614</td></tr>
+            <tr><td>Afroditi</td><td>Makris</td><td>jmakri@hughes.edu</td><td>+30 2310 123456</td><td>PJ 717</td></tr>
+        </tbody>
+    </table>
+    <div style="margin-top:12px;">
+        <button id="next">Next</button>
+        <button id="clear">Clear</button>
+    </div>
+    <script>
+        $(function(){
+            const $rows = $('#staff tbody tr');
+            let current = -1;
+            $('#next').click(function(){
+                if (current>=0){
+                    $rows.eq(current).removeClass('highlight');
+                }
+            current= current+1;
+            if (current>=$rows.length){
+                current = 0;
+                return;
+            }
+            $rows.eq(current).addClass('highlight');
+            });
+        $('#clear').click(function(){
+            $rows.removeClass('highlight');
+            current=-1;
+        });
+        });
+    </script>
+    </body>
+</html>
